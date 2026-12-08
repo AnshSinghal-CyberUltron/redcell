@@ -158,7 +158,7 @@ docker rm -f juice              # stop Juice Shop
 |---|---|
 | Build is slow / serial | Ensure `COMPOSE_BAKE=true` and `DOCKER_BUILDKIT=1` are exported in the same shell. |
 | "LLM not configured" | System → LLM, add the Anthropic key, Test, Save. |
-| Task can't reach Juice Shop | Use `http://host.docker.internal:3000`, not `localhost`, in the task scope. |
+| Task can't reach Juice Shop | Use `http://host.docker.internal:3000`, not `localhost`, in the task scope. If the worker's egress still can't reach it, add `host.docker.internal` to the task scope/allow-list, or just use the public staging URL (most reliable live target). |
 | No findings appear | Turn **Traffic capture → On** before starting the task. |
 | Lost the setup token | `docker compose logs redcell | grep "Setup token"`, or `docker compose down -v` to reset. |
 | Port 8787 in use | Set `ARTEX_BIND_ADDR` / edit the published port in `docker-compose.yml`. |
