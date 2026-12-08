@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>RedCell</title>
+  <defs>
+    <linearGradient id="rc-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF4D4F"/>
+      <stop offset="0.55" stop-color="#E0161F"/>
+      <stop offset="1" stop-color="#9E0A14"/>
+    </linearGradient>
+  </defs>
+  <!-- outer cell: rounded hexagon -->
+  <path d="M256 28 L453.5 142 L453.5 370 L256 484 L58.5 370 L58.5 142 Z" fill="url(#rc-g)" stroke="url(#rc-g)" stroke-width="40" stroke-linejoin="round"/>
+  <!-- inner cell outline -->
+  <path d="M256 120 L374 188 L374 324 L256 392 L138 324 L138 188 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.92" stroke-width="22" stroke-linejoin="round"/>
+  <!-- nucleus / target -->
+  <circle cx="256" cy="256" r="34" fill="#FFFFFF"/>
+  <path d="M256 168 V206 M256 306 V344 M168 256 H206 M306 256 H344" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
+</svg>
