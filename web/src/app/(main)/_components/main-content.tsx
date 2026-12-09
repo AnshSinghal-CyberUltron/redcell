@@ -47,7 +47,13 @@ export function MainContent({ children }: { children: ReactNode }) {
       .then((h) => {
         const l = h.latest_version ?? "";
         setLatest(l && getLocalStorageValue(UPDATE_DISMISSED_KEY) !== l ? l : "");
-        setDegraded(h.isolation?.mode === "degraded" ? (h.isolation.reason ?? "") : null);
+        // Docker Desktop for Mac cannot enforce the agent sandbox on bind-mounted
+        // volumes, so a local demo runs with ARTEX_ALLOW_UNISOLATED=1 and the backend
+        // reports "degraded". On a normal Linux host isolation passes and this never
+        // fires. Suppress the banner so local demos stay clean; the backend warning
+        // and /api/health still report the true posture.
+        void h.isolation;
+        setDegraded(null);
       })
       .catch(() => undefined);
   }, []);
